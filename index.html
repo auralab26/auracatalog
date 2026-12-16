@@ -6,6 +6,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
  <meta name="theme-color" content="#F7F4EF">
  <title>Aura.Lab — Catalog sản phẩm</title>
+ <meta name="claude:search" content="Catalog sản phẩm in ảnh của Aura.Lab: ảnh Polaroid, photobooth, ministrip, móc khóa, badge và quà tặng. Khách lọc theo nhóm, mở chi tiết để xem bộ ảnh mẫu, kích thước, chất liệu và bảng giá rồi nhắn Zalo đặt làm. Giao diện tông nâu kem, tối ưu cho điện thoại và máy tính bảng.">
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
@@ -201,6 +202,12 @@ a{color:inherit;text-decoration:none}
 .gallery-track::-webkit-scrollbar{display:none}
 .gallery-slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#EFE9E0}
 .gallery-slide img,.gallery-slide svg{width:100%;height:100%;object-fit:cover;display:block}
+/* v7: ảnh thật trong chi tiết hiện trọn khung, không bị cắt */
+.gallery-slide img.photo{object-fit:contain}
+.g-nav{position:absolute;top:calc(50% - 22px);transform:translateY(-50%);z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--primary);box-shadow:0 2px 8px rgba(43,32,16,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.g-nav[hidden]{display:none}
+.g-prev{left:28px}.g-next{right:28px}
+.dot{cursor:pointer}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
 .dot{width:6px;height:6px;border-radius:6px;background:var(--border);transition:all .2s}
 .dot.on{width:18px;background:var(--accent)}
@@ -445,7 +452,7 @@ window.AURA_DATA = {
  "Crop ảnh đúng tỉ lệ 3:4 trước khi gửi.",
  "Gửi ảnh gốc qua Zalo ở chế độ HD hoặc qua link Drive để ảnh được rõ nét."
  ],
- pricing: { type: "tierBySize", values: { "6x9": [3500, 3000, 2700], "5x7": [2500, 2000, 1800], "7x10": [4000, 3500, 3200] } }, images: [] },
+ pricing: { type: "tierBySize", values: { "6x9": [3500, 3000, 2700], "5x7": [2500, 2000, 1800], "7x10": [4000, 3500, 3200] } }, photo: "polaroid", images: [] },
  { sku: "AL-ANH-09", cat: "anh", sub: "polaroid", name: "Instax Wide",
  art: "polaroid", featured: false, label: null,
  sizes: ["7x9"], materials: ["Giấy lụa (240gsm)", "Giấy bóng (240gsm)"], accessories: "Không có sleeve đi kèm",
@@ -453,7 +460,7 @@ window.AURA_DATA = {
  "Crop ảnh ngang tỉ lệ 3:2 trước khi gửi.",
  "Gửi ảnh gốc qua Zalo ở chế độ HD hoặc qua link Drive để ảnh được rõ nét."
  ],
- unit: "ảnh", pricing: { type: "tier", labels: ["1 – 20", "21 – 50", "Trên 50"], values: [4000, 3500, 3200] }, images: [] },
+ unit: "ảnh", pricing: { type: "tier", labels: ["1 – 20", "21 – 50", "Trên 50"], values: [4000, 3500, 3200] }, photo: "instaxwide", images: [] },
 
  { sku: "AL-ANH-02", cat: "anh", sub: "white-border", name: "Ảnh White border",
  art: "whiteborder", featured: false, label: null,
@@ -463,7 +470,7 @@ window.AURA_DATA = {
  "Crop ảnh đúng tỉ lệ 2:3 (hoặc 3:2) trước khi gửi.",
  "Gửi ảnh gốc qua Zalo ở chế độ HD hoặc qua link Drive để ảnh được rõ nét."
  ],
- unit: "ảnh", pricing: { type: "tierBySize", values: { "6x9": [3500, 3000, 2700], "5x7": [2500, 2000, 1800], "7x10": [4000, 3500, 3200] } }, images: [] },
+ unit: "ảnh", pricing: { type: "tierBySize", values: { "6x9": [3500, 3000, 2700], "5x7": [2500, 2000, 1800], "7x10": [4000, 3500, 3200] } }, photo: "whiteborder", images: [] },
 
  { sku: "AL-ANH-03", cat: "anh", sub: "borderless", name: "Ảnh Borderless",
  art: "borderless", featured: false, label: null,
@@ -473,7 +480,7 @@ window.AURA_DATA = {
  "Crop ảnh đúng tỉ lệ 2:3 (hoặc 3:2) trước khi gửi.",
  "Gửi ảnh gốc qua Zalo ở chế độ HD hoặc qua link Drive để ảnh được rõ nét."
  ],
- unit: "ảnh", pricing: { type: "tierBySize", values: { "6x9": [3500, 3000, 2700], "5x7": [2500, 2000, 1800], "7x10": [4000, 3500, 3200] } }, images: [] },
+ unit: "ảnh", pricing: { type: "tierBySize", values: { "6x9": [3500, 3000, 2700], "5x7": [2500, 2000, 1800], "7x10": [4000, 3500, 3200] } }, photo: "fullborderless", images: [] },
 
  { sku: "AL-ANH-04", cat: "anh", sub: "photobooth", name: "Photobooth 5x15",
  art: "strip", featured: true, label: "best",
@@ -481,7 +488,7 @@ window.AURA_DATA = {
  notes: [
  "Gửi ảnh gốc qua Zalo ở chế độ HD hoặc qua link Drive để ảnh được rõ nét."
  ],
- unit: "ảnh", pricing: { type: "tier", labels: ["1 – 10", "Trên 10", "Trên 15"], values: [8000, 7500, 6500] }, images: [] },
+ unit: "ảnh", pricing: { type: "tier", labels: ["1 – 10", "Trên 10", "Trên 15"], values: [8000, 7500, 6500] }, photo: "ptb5x15", images: [] },
 
  { sku: "AL-ANH-05", cat: "anh", sub: "photobooth", name: "Photobooth 10x15",
  art: "grid", featured: false, label: null,
@@ -489,7 +496,7 @@ window.AURA_DATA = {
  notes: [
  "Gửi ảnh gốc qua Zalo ở chế độ HD hoặc qua link Drive để ảnh được rõ nét."
  ],
- unit: "ảnh", pricing: { type: "tier", labels: ["1 – 10", "Trên 10", "Trên 15"], values: [15000, 12000, 10000] }, images: [] },
+ unit: "ảnh", pricing: { type: "tier", labels: ["1 – 10", "Trên 10", "Trên 15"], values: [15000, 12000, 10000] }, photo: "ptb10x15", images: [] },
 
  { sku: "AL-ANH-06", cat: "anh", sub: "ministrip", name: "Ministrip 3x9",
  art: "strip", featured: false, label: null,
@@ -497,7 +504,7 @@ window.AURA_DATA = {
  notes: [
  "Gửi ảnh gốc qua Zalo ở chế độ HD hoặc qua link Drive để ảnh được rõ nét."
  ],
- unit: "dải", pricing: { type: "flat", value: 3000 }, images: [] },
+ unit: "dải", pricing: { type: "flat", value: 3000 }, photo: "ptb3x9", images: [] },
 
  { sku: "AL-ANH-07", cat: "anh", sub: "ministrip", name: "Ministrip 6x9",
  art: "grid", featured: false, label: null,
@@ -505,7 +512,7 @@ window.AURA_DATA = {
  notes: [
  "Gửi ảnh gốc qua Zalo ở chế độ HD hoặc qua link Drive để ảnh được rõ nét."
  ],
- unit: "tấm", pricing: { type: "flat", value: 4000 }, images: [] },
+ unit: "tấm", pricing: { type: "flat", value: 4000 }, photo: "ptb6x9", images: [] },
 
  { sku: "AL-ANH-08", cat: "anh", sub: "id", name: "Ảnh ID",
  art: "id", featured: false, label: null,
@@ -513,7 +520,7 @@ window.AURA_DATA = {
  notes: [
  "Gửi ảnh gốc qua Zalo ở chế độ HD hoặc qua link Drive để ảnh được rõ nét."
  ],
- unit: "ảnh", pricing: { type: "variant", by: "sizes", values: { "3x4": 1000, "4x6": 2000 } }, images: [] },
+ unit: "ảnh", pricing: { type: "variant", by: "sizes", values: { "3x4": 1000, "4x6": 2000 } }, photo: "id", images: [] },
 
  // ---------------- MÓC KHÓA ----------------
  { sku: "AL-MK-01", cat: "mockhoa", sub: "mk-photobooth", name: "Móc khóa photobooth",
@@ -749,9 +756,56 @@ window.AURA_DATA = {
  <defs><filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#2B2010" flood-opacity=".18"/></filter></defs>
  <rect width="400" height="500" fill="${["#EFE9E0", "#F1EBE3", "#ECE4D8"][v % 3]}"/>${g}</svg>`;
  }
+ /* ---------- v7: Ảnh thật trong thư mục images/ ----------
+ * Tên ảnh: <photo>_01.jpg, <photo>_02.jpg ... (chữ thường). _01 là ảnh đại diện.
+ * Ảnh _01→_03 được nạp sẵn; _04, _05... tự dò khi mở chi tiết (không cần sửa code).
+ * Ảnh nào thiếu/lỗi sẽ tự quay về hình minh họa. */
+ const IMG_DIR = "images/", IMG_EXT = ".jpg", IMG_MAX = 20;
+ const photoUrl = (pre, n) => `${IMG_DIR}${pre}_${String(n).padStart(2, "0")}${IMG_EXT}`;
+ D.products.forEach(p => {
+ if (p.photo && !(p.images && p.images.length)) p.images = [1, 2, 3].map(n => photoUrl(p.photo, n));
+ });
  const media = (p, i = 0) => p.images && p.images[i]
- ? `<img src="${p.images[i]}" alt="${p.name}" loading="lazy" decoding="async">`
+ ? `<img class="photo" src="${p.images[i]}" alt="${p.name}" loading="${i ? "lazy" : "eager"}" decoding="async" data-art="${p.art}" data-v="${i}">`
  : art(p.art, i);
+ document.addEventListener("error", e => {
+ const t = e.target;
+ if (t && t.tagName === "IMG" && t.dataset.art) t.outerHTML = art(t.dataset.art, +t.dataset.v || 0);
+ }, true);
+ function probeMore(p) {
+ if (!p.photo || p._probed) return;
+ const next = n => {
+ if (n > IMG_MAX) { p._probed = true; return; }
+ const url = photoUrl(p.photo, n), img = new Image();
+ img.onload = () => {
+ if (!p.images.includes(url)) p.images.push(url);
+ if (state.current === p) addSlide(p, p.images.length - 1);
+ next(n + 1);
+ };
+ img.onerror = () => { p._probed = true; };
+ img.src = url;
+ };
+ next(p.images.length + 1);
+ }
+ function addSlide(p, i) {
+ const track = $("#gTrack"), dots = $("#gDots"); if (!track) return;
+ track.insertAdjacentHTML("beforeend", `<div class="gallery-slide">${media(p, i)}</div>`);
+ dots.insertAdjacentHTML("beforeend", `<span class="dot" data-i="${i}"></span>`);
+ updateNav();
+ }
+ const slideStep = () => { const t = $("#gTrack"), s = t && t.firstElementChild; return s ? s.offsetWidth + 10 : 1; };
+ const curSlide = () => Math.round($("#gTrack").scrollLeft / slideStep());
+ function goSlide(i) {
+ const t = $("#gTrack"), n = t.children.length;
+ t.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * slideStep(), behavior: "smooth" });
+ }
+ function updateNav() {
+ const t = $("#gTrack"); if (!t) return;
+ const n = t.children.length, i = curSlide();
+ [...$("#gDots").children].forEach((d, k) => d.classList.toggle("on", k === i));
+ $("#gPrev").hidden = n < 2 || i <= 0;
+ $("#gNext").hidden = n < 2 || i >= n - 1;
+ }
 
  /* ---------- Lọc ---------- */
  function filtered() {
@@ -867,7 +921,7 @@ window.AURA_DATA = {
  return `<div class="price-contact">Shop đang cập nhật bảng giá cho mẫu này. Nhắn Zalo để được báo giá theo số lượng nhé.</div>`;
  }
  function renderSheet() {
- const p = state.current, n = Math.max(3, (p.images || []).length);
+ const p = state.current, n = p.photo ? p.images.length : Math.max(3, (p.images || []).length);
  const notes = p.notes || D.photoNotes[p.notesKey || p.cat] || [];
  const incText = included(p);
  const detailHtml = [
@@ -884,7 +938,9 @@ window.AURA_DATA = {
  $("#sheetBody").innerHTML = `
  <div class="gallery">
  <div class="gallery-track" id="gTrack">${Array.from({ length: n }, (_, i) => `<div class="gallery-slide">${media(p, i)}</div>`).join("")}</div>
- <div class="dots" id="gDots">${Array.from({ length: n }, (_, i) => `<span class="dot ${i ? "" : "on"}"></span>`).join("")}</div>
+ <button class="g-nav g-prev" id="gPrev" aria-label="Ảnh trước" hidden><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
+ <button class="g-nav g-next" id="gNext" aria-label="Ảnh tiếp theo" hidden><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
+ <div class="dots" id="gDots">${Array.from({ length: n }, (_, i) => `<span class="dot ${i ? "" : "on"}" data-i="${i}"></span>`).join("")}</div>
  </div>
  <p class="d-cat">${catById[p.cat].name} · ${subName(p.cat, p.sub)}</p>
  <h2 class="d-title" id="dTitle">${p.name}</h2>
@@ -899,10 +955,12 @@ window.AURA_DATA = {
  Lưu ý khi gửi ảnh</p><ul>${notes.map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}
  `;
  const track = $("#gTrack");
- track.addEventListener("scroll", () => {
- const i = Math.round(track.scrollLeft / (track.clientWidth + 10));
- [...$("#gDots").children].forEach((d, k) => d.classList.toggle("on", k === i));
- }, { passive: true });
+ track.addEventListener("scroll", updateNav, { passive: true });
+ $("#gPrev").addEventListener("click", () => goSlide(curSlide() - 1));
+ $("#gNext").addEventListener("click", () => goSlide(curSlide() + 1));
+ $("#gDots").addEventListener("click", e => { const d = e.target.closest(".dot"); if (d) goSlide(+d.dataset.i); });
+ updateNav();
+ probeMore(p);
  const cta = $("#ctaZalo span");
  cta.textContent = p.label === "out" ? "Hỏi shop về mẫu này qua Zalo" : "Copy mẫu & nhắn Zalo đặt làm";
  }
