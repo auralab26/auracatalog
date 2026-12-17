@@ -988,7 +988,13 @@ window.AURA_DATA = {
  function lockScroll(on) {
  const b = document.body;
  if (on) { state.scrollY = window.scrollY; b.style.top = `-${state.scrollY}px`; b.classList.add("locked"); }
- else { b.classList.remove("locked"); b.style.top = ""; window.scrollTo(0, state.scrollY); }
+ else {
+ // v23: giữ đúng vị trí đang xem sau khi đóng chi tiết (iPhone + Android)
+ const y = state.scrollY, h = document.documentElement;
+ b.classList.remove("locked"); b.style.top = "";
+ const jump = () => { h.style.scrollBehavior = "auto"; window.scrollTo(0, y); h.style.scrollBehavior = ""; };
+ jump(); requestAnimationFrame(jump); setTimeout(jump, 120);
+ }
  }
 
  /* ---------- Drawer ---------- */
@@ -1080,6 +1086,8 @@ window.AURA_DATA = {
  $("#sheetScrim").onclick = () => closeSheet();
  $("#ctaZalo").onclick = goZalo;
  $("#brandLink").onclick = e => { e.preventDefault(); setFilter("featured"); window.scrollTo({ top: 0, behavior: "smooth" }); };
+ // v23: không để trình duyệt tự kéo trang về đầu khi bấm Back/đóng chi tiết
+ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
  window.addEventListener("popstate", () => closeSheet(true));
  document.addEventListener("keydown", e => {
  if (e.key !== "Escape") return;
