@@ -120,6 +120,7 @@ a{color:inherit;text-decoration:none}
 }
 .tag.new{background:var(--surface);color:var(--accent);border:1px solid var(--accent)}
 .tag.out{background:var(--text-2);color:#fff}
+.tag.soon{background:var(--border);color:var(--text-2)}
 .card-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
 .card-name{font-size:14.5px;font-weight:600;color:var(--text);line-height:1.35}
 .card-mat{font-size:12.5px;color:var(--text-2)}
@@ -371,7 +372,8 @@ window.AURA_DATA = {
  labels: {
  best: "Bán chạy",
  new: "Mới",
- out: "Tạm hết hàng"
+ out: "Tạm hết hàng",
+ soon: "Sắp ra mắt"
  },
 
  // Danh mục & phân loại con (FR-02.1)
@@ -630,7 +632,7 @@ window.AURA_DATA = {
  "Gửi file thiết kế gốc chế độ HD / dạng File (PDF, PNG, JPG chất lượng cao) để in sắc nét.",
  "Ghi rõ size cần in: A5 (14.8x21cm) hoặc A6 (10.5x14.8cm)."
  ],
- unit: "tấm", pricing: { type: "variantBySize", values: { "A5 (15x21cm)": { "1 mặt": 12000, "2 mặt": 14000 }, "A6 (10x15cm)": { "1 mặt": 7000, "2 mặt": 8000 } } }, images: [] },
+ unit: "tấm", pricing: { type: "variantBySize", values: { "A5 (15x21cm)": { "1 mặt": 12000, "2 mặt": 14000 }, "A6 (10x15cm)": { "1 mặt": 7000, "2 mặt": 8000 } } }, photo: "postcard", images: [] },
 
  { sku: "AL-FG-02", cat: "fandom", sub: "handbanner", name: "Handbanner",
  art: "handbanner", featured: false, label: null,
@@ -638,7 +640,7 @@ window.AURA_DATA = {
  notes: [
  "Gửi file thiết kế gốc chế độ HD / dạng File (PDF, PNG, JPG chất lượng cao) để in sắc nét."
  ],
- unit: "tấm", pricing: { type: "variant", by: "sides", values: { "1 mặt": 8000, "2 mặt": 9000 }, note: "Cán bóng +500đ, cán kim tuyến +1.000đ" }, images: [] },
+ unit: "tấm", pricing: { type: "variant", by: "sides", values: { "1 mặt": 8000, "2 mặt": 9000 }, note: "Cán bóng +500đ, cán kim tuyến +1.000đ" }, photo: "handbanner", images: [] },
 
  { sku: "AL-FG-03", cat: "fandom", sub: "card-bogoc", name: "Card bo góc",
  art: "photocard", featured: false, label: null,
@@ -647,10 +649,10 @@ window.AURA_DATA = {
  "Crop ảnh đúng tỉ lệ 2:3 (hoặc 3:2) trước khi gửi.",
  "Gửi ảnh gốc qua Zalo ở chế độ HD hoặc qua link Drive để ảnh được rõ nét."
  ],
- unit: "tấm", pricing: { type: "tier", values: [3500, 3000, 2700] }, images: [] },
+ unit: "tấm", pricing: { type: "tier", values: [3500, 3000, 2700] }, photo: "cardbogoc", images: [] },
 
  { sku: "AL-FG-04", cat: "fandom", sub: "card-pvc", name: "Card PVC",
- art: "photocard", featured: false, label: "new",
+ art: "photocard", featured: false, label: "soon",
  materials: ["Nhựa PVC"],
  notes: [
  "Crop ảnh đúng tỉ lệ 2:3 (hoặc 3:2) trước khi gửi.",
@@ -962,7 +964,7 @@ window.AURA_DATA = {
  updateNav();
  probeMore(p);
  const cta = $("#ctaZalo span");
- cta.textContent = p.label === "out" ? "Hỏi shop về mẫu này qua Zalo" : "Copy mẫu & nhắn Zalo đặt làm";
+ cta.textContent = (p.label === "out" || p.label === "soon") ? "Hỏi shop về mẫu này qua Zalo" : "Copy mẫu & nhắn Zalo đặt làm";
  }
  function openSheet(sku) {
  const p = D.products.find(x => x.sku === sku); if (!p) return;
