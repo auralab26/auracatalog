@@ -6,7 +6,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
  <meta name="theme-color" content="#F7F4EF">
  <title>Aura.Lab — Catalog sản phẩm</title>
- <meta name="claude:search" content="Catalog sản phẩm in ảnh của Aura.Lab: ảnh Polaroid, photobooth, ministrip, móc khóa, badge và quà tặng. Khách lọc theo nhóm, mở chi tiết để xem bộ ảnh mẫu, kích thước, chất liệu và bảng giá rồi nhắn Zalo đặt làm. Giao diện tông nâu kem, tối ưu cho điện thoại và máy tính bảng.">
+ <meta name="claude:search" content="Catalog sản phẩm in ảnh của Aura.Lab: ảnh Polaroid, photobooth, ministrip, móc khóa, badge và quà tặng. Khách lọc theo nhóm, mở chi tiết để xem bộ ảnh mẫu, kích thước, chất liệu và bảng giá rồi nhắn Zalo đặt làm. Có ô tìm kiếm sản phẩm theo từ khóa, gõ không dấu vẫn tìm được. Giao diện tông nâu kem, tối ưu cho điện thoại và máy tính bảng.">
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
@@ -78,6 +78,26 @@ a{color:inherit;text-decoration:none}
 }
 .hero-note svg{width:20px;height:20px;color:var(--accent);flex:none}
 
+/* ===== SEARCH (FR-07) ===== */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.search{max-width:1080px;margin:14px auto 0;padding:0 20px}
+.search-box{
+ display:flex;align-items:center;gap:8px;max-width:560px;height:46px;padding-left:14px;
+ background:var(--surface);border:1.5px solid var(--border);border-radius:23px;
+ transition:border-color .15s,box-shadow .15s;
+}
+.search-box:focus-within,.search-box.has-q{border-color:var(--accent)}
+.search-box:focus-within{box-shadow:0 0 0 3px rgba(140,106,67,.18)}
+.search-box svg{flex:none;color:var(--text-2)}
+.search-input{
+ flex:1;min-width:0;height:42px;border:0;background:none;outline:none;
+ font:inherit;font-size:16px;color:var(--text); /* >=16px: iOS không tự zoom */
+}
+.search-input::placeholder{color:var(--text-2);opacity:1}
+.search-clear{width:var(--tap);height:var(--tap);flex:none;display:grid;place-items:center;color:var(--text-2);border-radius:50%}
+.search-clear[hidden]{display:none}
+.search-clear:active{background:var(--border)}
+
 /* ===== CHIPS ===== */
 .chips{
  display:flex;gap:8px;overflow-x:auto;padding:12px 20px 6px;max-width:1080px;margin:0 auto;
@@ -100,7 +120,12 @@ a{color:inherit;text-decoration:none}
 @media (min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
 @media (min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:340px){.grid{grid-template-columns:1fr}}
-.empty{text-align:center;color:var(--text-2);padding:40px 0}
+.empty{text-align:center;color:var(--text-2);max-width:420px;margin:12px auto;padding:28px 20px;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius)}
+.empty[hidden]{display:none}
+.empty-title{font-size:16px;font-weight:700;color:var(--primary)}
+.empty-sub{font-size:14px;margin:6px 0 18px}
+.empty .btn-primary{margin-top:14px}
+.empty-sub[hidden],#emptyZalo[hidden]{display:none}
 
 .card{
  display:flex;flex-direction:column;text-align:left;width:100%;
@@ -291,6 +316,18 @@ a{color:inherit;text-decoration:none}
  <p class="hero-bio" id="bio"></p>
  </section>
 
+ <!-- ===== Ô TÌM KIẾM (FR-07.1) ===== -->
+ <div class="search" role="search">
+ <div class="search-box" id="searchBox">
+ <label for="q" class="sr-only">Tìm sản phẩm</label>
+ <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+ <input class="search-input" id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tìm mẫu: badge, ảnh thẻ...">
+ <button class="search-clear" id="qClear" aria-label="Xóa từ khóa" hidden>
+ <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+ </button>
+ </div>
+ </div>
+
  <!-- ===== CHIP LỌC NHANH ===== -->
  <nav class="chips" id="chips" aria-label="Lọc nhanh theo nhóm"></nav>
 
@@ -301,7 +338,11 @@ a{color:inherit;text-decoration:none}
  <span class="listing-count" id="listCount"></span>
  </div>
  <div class="grid" id="grid" aria-live="polite"></div>
- <p class="empty" id="empty" hidden>Chưa có sản phẩm trong mục này.</p>
+ <div class="empty" id="empty" hidden>
+ <p class="empty-title" id="emptyTitle">Chưa có sản phẩm trong mục này.</p>
+ <p class="empty-sub" id="emptySub" hidden>Nhắn Zalo cho shop để được tư vấn mẫu bạn đang cần nhé.</p>
+ <a class="btn-primary" id="emptyZalo" target="_blank" rel="noopener" hidden>Nhắn Zalo cho shop</a>
+ </div>
  </section>
  </main>
 
@@ -376,6 +417,7 @@ window.AURA_DATA = {
  soon: "Sắp ra mắt"
  },
 
+ // v29 (FR-07.2): mỗi sản phẩm có thêm trường keywords = tên gọi khác của khách, shop tự bổ sung/sửa tại đây.
  // Danh mục & phân loại con (FR-02.1)
  categories: [
  { id: "anh", name: "Ảnh", subs: [
@@ -446,7 +488,7 @@ window.AURA_DATA = {
 
  products: [
  // ---------------- ẢNH ----------------
- { sku: "AL-ANH-01", cat: "anh", sub: "polaroid", name: "Ảnh Polaroid",
+ { sku: "AL-ANH-01", keywords: ["polaroid", "ảnh lấy liền"], cat: "anh", sub: "polaroid", name: "Ảnh Polaroid",
  art: "polaroid", featured: true, label: "best",
  sizes: ["6x9", "5x7", "7x10"], materials: ["Giấy lụa (240gsm)", "Giấy bóng (240gsm)"],
  includedBySize: { "6x9": "Có sleeve bọc", "5x7": "Không có sleeve bọc", "7x10": "Không có sleeve bọc" }, unit: "ảnh",
@@ -455,7 +497,7 @@ window.AURA_DATA = {
  "Gửi ảnh gốc qua Zalo ở chế độ HD hoặc qua link Drive để ảnh được rõ nét."
  ],
  pricing: { type: "tierBySize", values: { "6x9": [3500, 3000, 2700], "5x7": [2500, 2000, 1800], "7x10": [4000, 3500, 3200] } }, photo: "polaroid", images: [] },
- { sku: "AL-ANH-09", cat: "anh", sub: "polaroid", name: "Instax Wide",
+ { sku: "AL-ANH-09", keywords: ["instax", "instax wide", "polaroid ngang", "ảnh ngang"], cat: "anh", sub: "polaroid", name: "Instax Wide",
  art: "polaroid", featured: false, label: null,
  sizes: ["7x9"], materials: ["Giấy lụa (240gsm)", "Giấy bóng (240gsm)"], accessories: "Không có sleeve đi kèm",
  notes: [
@@ -464,7 +506,7 @@ window.AURA_DATA = {
  ],
  unit: "ảnh", pricing: { type: "tier", labels: ["1 – 20", "21 – 50", "Trên 50"], values: [4000, 3500, 3200] }, photo: "instaxwide", images: [] },
 
- { sku: "AL-ANH-02", cat: "anh", sub: "white-border", name: "Ảnh White border",
+ { sku: "AL-ANH-02", keywords: ["viền trắng", "khung trắng"], cat: "anh", sub: "white-border", name: "Ảnh White border",
  art: "whiteborder", featured: false, label: null,
  sizes: ["6x9", "5x7", "7x10"], materials: ["Giấy lụa (240gsm)", "Giấy bóng (240gsm)"],
  includedBySize: { "6x9": "Có sleeve bọc", "5x7": "Không có sleeve bọc", "7x10": "Không có sleeve bọc" },
@@ -474,7 +516,7 @@ window.AURA_DATA = {
  ],
  unit: "ảnh", pricing: { type: "tierBySize", values: { "6x9": [3500, 3000, 2700], "5x7": [2500, 2000, 1800], "7x10": [4000, 3500, 3200] } }, photo: "whiteborder", images: [] },
 
- { sku: "AL-ANH-03", cat: "anh", sub: "borderless", name: "Ảnh Borderless",
+ { sku: "AL-ANH-03", keywords: ["không viền", "tràn viền", "full viền"], cat: "anh", sub: "borderless", name: "Ảnh Borderless",
  art: "borderless", featured: false, label: null,
  sizes: ["6x9", "5x7", "7x10"], materials: ["Giấy lụa (240gsm)", "Giấy bóng (240gsm)"],
  includedBySize: { "6x9": "Có sleeve bọc", "5x7": "Không có sleeve bọc", "7x10": "Không có sleeve bọc" },
@@ -484,7 +526,7 @@ window.AURA_DATA = {
  ],
  unit: "ảnh", pricing: { type: "tierBySize", values: { "6x9": [3500, 3000, 2700], "5x7": [2500, 2000, 1800], "7x10": [4000, 3500, 3200] } }, photo: "fullborderless", images: [] },
 
- { sku: "AL-ANH-04", cat: "anh", sub: "photobooth", name: "Photobooth 5x15",
+ { sku: "AL-ANH-04", keywords: ["photo booth", "ptb", "dải ảnh", "strip"], cat: "anh", sub: "photobooth", name: "Photobooth 5x15",
  art: "strip", featured: true, label: "best",
  sizes: ["5x15"], materials: ["Giấy lụa (240gsm)", "Giấy bóng (240gsm)"], accessories: "Có sleeve bọc",
  notes: [
@@ -492,7 +534,7 @@ window.AURA_DATA = {
  ],
  unit: "ảnh", pricing: { type: "tier", labels: ["1 – 10", "Trên 10", "Trên 15"], values: [8000, 7500, 6500] }, photo: "ptb5x15", images: [] },
 
- { sku: "AL-ANH-05", cat: "anh", sub: "photobooth", name: "Photobooth 10x15",
+ { sku: "AL-ANH-05", keywords: ["photo booth", "ptb"], cat: "anh", sub: "photobooth", name: "Photobooth 10x15",
  art: "grid", featured: false, label: null,
  sizes: ["10x15"], materials: ["Giấy lụa (240gsm)", "Giấy bóng (240gsm)"], accessories: "Có sleeve bọc",
  notes: [
@@ -500,7 +542,7 @@ window.AURA_DATA = {
  ],
  unit: "ảnh", pricing: { type: "tier", labels: ["1 – 10", "Trên 10", "Trên 15"], values: [15000, 12000, 10000] }, photo: "ptb10x15", images: [] },
 
- { sku: "AL-ANH-06", cat: "anh", sub: "ministrip", name: "Ministrip 3x9",
+ { sku: "AL-ANH-06", keywords: ["mini strip", "dải nhỏ"], cat: "anh", sub: "ministrip", name: "Ministrip 3x9",
  art: "strip", featured: false, label: null,
  sizes: ["3x9"], materials: ["Giấy lụa (240gsm)", "Giấy bóng (240gsm)"],
  notes: [
@@ -508,7 +550,7 @@ window.AURA_DATA = {
  ],
  unit: "dải", pricing: { type: "flat", value: 3000 }, photo: "ptb3x9", images: [] },
 
- { sku: "AL-ANH-07", cat: "anh", sub: "ministrip", name: "Ministrip 6x9",
+ { sku: "AL-ANH-07", keywords: ["mini strip"], cat: "anh", sub: "ministrip", name: "Ministrip 6x9",
  art: "grid", featured: false, label: null,
  sizes: ["6x9"], materials: ["Giấy lụa (240gsm)", "Giấy bóng (240gsm)"],
  notes: [
@@ -516,7 +558,7 @@ window.AURA_DATA = {
  ],
  unit: "tấm", pricing: { type: "flat", value: 4000 }, photo: "ptb6x9", images: [] },
 
- { sku: "AL-ANH-08", cat: "anh", sub: "id", name: "Ảnh ID",
+ { sku: "AL-ANH-08", keywords: ["ảnh thẻ", "ảnh 3x4", "ảnh 4x6", "ảnh hồ sơ", "id photo"], cat: "anh", sub: "id", name: "Ảnh ID",
  art: "id", featured: false, label: null,
  sizes: ["3x4", "4x6"], materials: ["Giấy lụa (240gsm)", "Giấy C300 (300gsm)"],
  notes: [
@@ -525,7 +567,7 @@ window.AURA_DATA = {
  unit: "ảnh", pricing: { type: "variant", by: "sizes", values: { "3x4": 1000, "4x6": 2000 } }, photo: "id", images: [] },
 
  // ---------------- MÓC KHÓA ----------------
- { sku: "AL-MK-01", cat: "mockhoa", sub: "mk-photobooth", name: "Móc khóa photobooth",
+ { sku: "AL-MK-01", keywords: ["keychain", "móc chìa khóa", "móc khoá", "ptb"], cat: "mockhoa", sub: "mk-photobooth", name: "Móc khóa photobooth",
  art: "keychain", featured: true, label: "best",
  materials: ["Nhựa PVC"], unit: "cái",
  desc: "Móc khóa 2 mặt.",
@@ -534,7 +576,7 @@ window.AURA_DATA = {
  ],
  pricing: { type: "flat", value: 20000 }, photo: "ptbkeyring", images: [] },
 
- { sku: "AL-MK-02", cat: "mockhoa", sub: "mk-chunhat", name: "Móc khóa chữ nhật",
+ { sku: "AL-MK-02", keywords: ["keychain", "móc chìa khóa", "móc khoá"], cat: "mockhoa", sub: "mk-chunhat", name: "Móc khóa chữ nhật",
  art: "keychain-s", featured: false, label: null,
  materials: ["Nhựa PVC"], unit: "cái",
  desc: "Móc khóa 2 mặt.",
@@ -544,7 +586,7 @@ window.AURA_DATA = {
  ],
  pricing: { type: "flat", value: 15000 }, photo: "mockhoachunhat", images: [] },
 
- { sku: "AL-MK-04", cat: "mockhoa", sub: "mk-vuong", name: "Móc khóa vuông",
+ { sku: "AL-MK-04", keywords: ["keychain", "móc chìa khóa", "móc khoá"], cat: "mockhoa", sub: "mk-vuong", name: "Móc khóa vuông",
  art: "keychain-sq", featured: false, label: "new",
  materials: ["Nhựa PVC"], unit: "cái",
  desc: "Móc khóa 2 mặt.",
@@ -554,7 +596,7 @@ window.AURA_DATA = {
  ],
  pricing: { type: "flat", value: 17000 }, photo: "mockhoavuong", images: [] },
 
- { sku: "AL-MK-03", cat: "mockhoa", sub: "mk-id", name: "Móc khóa ID túi PVC",
+ { sku: "AL-MK-03", keywords: ["keychain", "móc chìa khóa", "túi zip", "túi pvc"], cat: "mockhoa", sub: "mk-id", name: "Móc khóa ID túi PVC",
  art: "keychain-id", featured: false, label: null,
  materials: ["Túi zip PVC dẻo"], unit: "cái",
  desc: "Móc khóa 2 mặt. Sản phẩm bao gồm dây bi, túi PVC, ảnh ID, hạt charm mini.",
@@ -565,7 +607,7 @@ window.AURA_DATA = {
  pricing: { type: "flat", value: 5000 }, photo: "idkeyring", images: [] },
 
  // ---------------- BADGE ----------------
- { sku: "AL-BG-01", cat: "badge", sub: "badge-58", name: "Badge 5.8cm",
+ { sku: "AL-BG-01", keywords: ["huy hiệu", "pin", "pin cài áo", "cài áo", "tròn"], cat: "badge", sub: "badge-58", name: "Badge 5.8cm",
  art: "badge", featured: false, label: "best",
  sizes: ["5.8cm"], bases: ["Đế nhựa", "Đế kim loại"], effects: ["Hiệu ứng bóng", "Kim tuyến"], unit: "cái",
  notes: [
@@ -574,7 +616,7 @@ window.AURA_DATA = {
  ],
  pricing: { type: "tier", labels: ["1 – 10", "11 – 20", "Trên 20"], values: [7500, 7000, 6500], glitterSurcharge: 1000 }, photo: "badge58", images: [] },
 
- { sku: "AL-BG-02", cat: "badge", sub: "badge-44", name: "Badge 4.4cm",
+ { sku: "AL-BG-02", keywords: ["huy hiệu", "pin", "pin cài áo", "cài áo", "tròn"], cat: "badge", sub: "badge-44", name: "Badge 4.4cm",
  art: "badge-s", featured: false, label: null,
  sizes: ["4.4cm"], bases: ["Đế nhựa", "Đế kim loại"], effects: ["Hiệu ứng bóng", "Kim tuyến"], unit: "cái",
  notes: [
@@ -584,7 +626,7 @@ window.AURA_DATA = {
  pricing: { type: "tier", labels: ["1 – 10", "11 – 20", "Trên 20"], values: [6500, 6000, 5500], glitterSurcharge: 1000 }, photo: "badge44", images: [] },
 
  // ---------------- QUÀ TẶNG ----------------
- { sku: "AL-QT-01", cat: "qua", sub: "card-keo", name: "Card kẹo mút",
+ { sku: "AL-QT-01", keywords: ["kẹo mút", "lollipop", "thẻ kẹo"], cat: "qua", sub: "card-keo", name: "Card kẹo mút",
  art: "lollipop", featured: false, label: null,
  materials: ["Giấy C300 (300gsm)"], accessories: "Card, charm, túi bóng", unit: "set",
  notes: [
@@ -594,7 +636,7 @@ window.AURA_DATA = {
  ],
  pricing: { type: "flat", value: 4500 }, photo: "cardkeomut", images: [] },
 
- { sku: "AL-QT-02", cat: "qua", sub: "hop-ao", name: "Hộp áo bóng đá + móc khóa/badge",
+ { sku: "AL-QT-02", keywords: ["áo bóng đá", "áo đấu", "jersey", "hộp áo"], cat: "qua", sub: "hop-ao", name: "Hộp áo bóng đá + móc khóa/badge",
  art: "jersey", featured: true, label: "best",
  products: ["Móc khóa", "Badge"], materials: ["Giấy C300 (300gsm)"], accessories: "Kèm 1 móc khóa hoặc badge", unit: "hộp",
  notes: [
@@ -604,7 +646,7 @@ window.AURA_DATA = {
  ],
  pricing: { type: "variant", by: "products", values: { "Móc khóa": 35000, "Badge": 30000 } }, photo: "aobongda", images: [] },
 
- { sku: "AL-QT-03", cat: "qua", sub: "set-thiep", name: "Set thiệp lời chúc + ảnh",
+ { sku: "AL-QT-03", keywords: ["thiệp", "lời chúc", "thiệp chúc", "set quà"], cat: "qua", sub: "set-thiep", name: "Set thiệp lời chúc + ảnh",
  art: "card", featured: false, label: "new",
  materials: ["Giấy C300 (300gsm), Ảnh giấy lụa"], accessories: "Thiệp + ảnh polaroid", unit: "set",
  notes: [
@@ -614,7 +656,7 @@ window.AURA_DATA = {
  ],
  pricing: { type: "flat", value: 15000 }, photo: "thiepanh", images: [] },
 
- { sku: "AL-QT-04", cat: "qua", sub: "card-ky-yeu", name: "Card kỉ yếu",
+ { sku: "AL-QT-04", keywords: ["kỷ yếu", "kỉ yếu", "tốt nghiệp", "card lưu niệm"], cat: "qua", sub: "card-ky-yeu", name: "Card kỉ yếu",
  art: "photocard", featured: false, label: "new",
  sizes: ["6x9"], materials: ["Giấy C300 (300gsm)"], unit: "cái",
  desc: "Card kỉ yếu in ảnh và thông tin lưu niệm.",
@@ -625,7 +667,7 @@ window.AURA_DATA = {
  pricing: { type: "tier", labels: ["1 – 20", "Trên 20"], values: [4500, 4000] }, photo: "thekyyeu", images: [] },
 
  // ---------------- FANDOM GOODS ----------------
- { sku: "AL-FG-01", cat: "fandom", sub: "postcard", name: "Postcard",
+ { sku: "AL-FG-01", keywords: ["bưu thiếp", "postcard", "a5", "a6"], cat: "fandom", sub: "postcard", name: "Postcard",
  art: "postcard", featured: true, label: "new",
  sizes: ["A5 (15x21cm)", "A6 (10x15cm)"], sides: ["1 mặt", "2 mặt"], materials: ["Giấy C300 (300gsm)"],
  notes: [
@@ -634,7 +676,7 @@ window.AURA_DATA = {
  ],
  unit: "tấm", pricing: { type: "variantBySize", values: { "A5 (15x21cm)": { "1 mặt": 12000, "2 mặt": 14000 }, "A6 (10x15cm)": { "1 mặt": 7000, "2 mặt": 8000 } } }, photo: "postcard", images: [] },
 
- { sku: "AL-FG-02", cat: "fandom", sub: "handbanner", name: "Handbanner",
+ { sku: "AL-FG-02", keywords: ["hand banner", "banner cầm tay", "banner", "cổ vũ", "concert"], cat: "fandom", sub: "handbanner", name: "Handbanner",
  art: "handbanner", featured: false, label: null,
  sizes: ["10x29"], sides: ["1 mặt", "2 mặt"], materials: ["Giấy C300 (300gsm)"],
  notes: [
@@ -642,7 +684,7 @@ window.AURA_DATA = {
  ],
  unit: "tấm", pricing: { type: "variant", by: "sides", values: { "1 mặt": 8000, "2 mặt": 9000 }, note: "Cán bóng +500đ, cán kim tuyến +1.000đ" }, photo: "handbanner", images: [] },
 
- { sku: "AL-FG-03", cat: "fandom", sub: "card-bogoc", name: "Card bo góc",
+ { sku: "AL-FG-03", keywords: ["photocard", "pc", "thẻ bo góc"], cat: "fandom", sub: "card-bogoc", name: "Card bo góc",
  art: "photocard", featured: false, label: null,
  materials: ["Giấy C300 (300gsm)"],
  notes: [
@@ -651,7 +693,7 @@ window.AURA_DATA = {
  ],
  unit: "tấm", pricing: { type: "tier", values: [3500, 3000, 2700] }, photo: "cardbogoc", images: [] },
 
- { sku: "AL-FG-04", cat: "fandom", sub: "card-pvc", name: "Card PVC",
+ { sku: "AL-FG-04", keywords: ["photocard", "pc", "thẻ pvc", "card nhựa"], cat: "fandom", sub: "card-pvc", name: "Card PVC",
  art: "photocard", featured: false, label: "soon",
  materials: ["Nhựa PVC"],
  notes: [
@@ -674,7 +716,16 @@ window.AURA_DATA = {
  const catById = Object.fromEntries(D.categories.map(c => [c.id, c]));
  const subName = (cat, sub) => (catById[cat]?.subs.find(s => s.id === sub) || {}).name || "";
 
- const state = { cat: "featured", sub: null, current: null, sel: {}, scrollY: 0 };
+ const state = { cat: "featured", sub: null, q: "", current: null, sel: {}, scrollY: 0 };
+
+ /* ---------- v29: Tìm kiếm sản phẩm (FR-07) ----------
+  * Không phân biệt hoa/thường và dấu tiếng Việt (đ = d); nhiều từ = phải khớp tất cả (AND);
+  * tìm trên: tên, SKU, nhóm, phân loại con, chất liệu, keywords. Xử lý hoàn toàn trên trình duyệt (NFR-03). */
+ const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().trim();
+ D.products.forEach(p => {
+ p._hay = norm([p.name, p.sku, catById[p.cat].name, subName(p.cat, p.sub), ...(p.materials || []), ...(p.keywords || [])].join(" "));
+ });
+ const qInput = $("#q"), qClear = $("#qClear");
 
  /* ---------- Ảnh minh họa (dùng khi chưa có ảnh thật) ---------- */
  const P = { bg: "#EFE9E0", sand: "#E6DFD5", clay: "#8C6A43", esp: "#443219", ivory: "#FFFFFF", taupe: "#6E6254" };
@@ -809,16 +860,41 @@ window.AURA_DATA = {
  $("#gNext").hidden = n < 2 || i >= n - 1;
  }
 
+ /* ---------- Ô tìm kiếm: sự kiện (FR-07.3, 07.5) ---------- */
+ function syncSearchUI() {
+ qClear.hidden = !qInput.value;
+ $("#searchBox").classList.toggle("has-q", !!qInput.value);
+ }
+ function applySearch() {
+ const v = qInput.value.trim(), had = !!state.q;
+ state.q = v; syncSearchUI();
+ if (!v && had) { state.cat = "featured"; state.sub = null; } // xóa hết chữ -> về "Nổi bật"
+ renderGrid(); renderChips(); renderDrawer();
+ }
+ qInput.addEventListener("input", applySearch);
+ qInput.addEventListener("keydown", e => {
+ if (e.key === "Escape" && qInput.value) { qInput.value = ""; applySearch(); }
+ else if (e.key === "Enter") qInput.blur(); // thu bàn phím trên điện thoại
+ });
+ qClear.addEventListener("click", () => { qInput.value = ""; applySearch(); qInput.focus(); });
+
  /* ---------- Lọc ---------- */
  function filtered() {
+ if (state.q) {
+ const words = norm(state.q).split(/\s+/).filter(Boolean);
+ return D.products.filter(p => words.every(w => p._hay.includes(w)));
+ }
  if (state.cat === "featured") return D.products.filter(p => p.featured);
  return D.products.filter(p => p.cat === state.cat && (!state.sub || p.sub === state.sub));
  }
  function titleOf() {
+ if (state.q) return `Kết quả cho "${state.q}"`;
  if (state.cat === "featured") return "Nổi bật";
  return state.sub ? subName(state.cat, state.sub) : catById[state.cat].name;
  }
  function setFilter(cat, sub = null) {
+ // FR-07.4: chọn chip/menu thì xóa từ khóa tìm kiếm
+ if (state.q || qInput.value) { state.q = ""; qInput.value = ""; syncSearchUI(); }
  state.cat = cat; state.sub = sub;
  renderGrid(); renderChips(); renderDrawer();
  const top = $(".chips").offsetTop - $("#topbar").offsetHeight;
@@ -829,7 +905,7 @@ window.AURA_DATA = {
  function renderChips() {
  const items = [["featured", "Nổi bật"], ...D.categories.map(c => [c.id, c.name])];
  $("#chips").innerHTML = items.map(([id, n]) =>
- `<button class="chip" data-cat="${id}" aria-pressed="${state.cat === id}">${n}</button>`).join("");
+ `<button class="chip" data-cat="${id}" aria-pressed="${!state.q && state.cat === id}">${n}</button>`).join("");
  }
 
  /* ---------- Render: drawer ---------- */
@@ -839,7 +915,7 @@ window.AURA_DATA = {
  const cnt = (c, s) => D.products.filter(p => p.cat === c && (!s || p.sub === s)).length;
  let h = "";
  D.categories.forEach(c => {
- const open = state.cat === c.id;
+ const open = !state.q && state.cat === c.id;
  h += `<div class="d-group ${open ? "expanded" : ""}">
  <div class="d-group-head">
  <button class="d-item" data-cat="${c.id}" aria-current="${open && !state.sub}">${c.name} <span class="d-count">${cnt(c.id)}</span></button>
@@ -862,6 +938,9 @@ window.AURA_DATA = {
  $("#listTitle").textContent = titleOf();
  $("#listCount").textContent = `${list.length} mẫu`;
  $("#empty").hidden = list.length > 0;
+ // FR-07.6: không có kết quả khi tìm -> thông báo + nút Zalo
+ $("#emptyTitle").textContent = state.q ? "Chưa tìm thấy mẫu phù hợp" : "Chưa có sản phẩm trong mục này.";
+ $("#emptySub").hidden = $("#emptyZalo").hidden = !state.q;
  $("#grid").innerHTML = list.map((p, i) => `
  <button class="card ${p.label === "out" ? "is-out" : ""}" data-sku="${p.sku}" style="animation-delay:${i * 30}ms" aria-label="Xem chi tiết ${p.name}">
  <div class="card-media">${media(p)}${p.label ? `<span class="tag ${p.label}">${D.labels[p.label]}</span>` : ""}</div>
@@ -1106,6 +1185,7 @@ window.AURA_DATA = {
  $("#bio").textContent = D.shop.bio;
  $("#leadTime span").innerHTML = D.shop.leadTime.replace(/\n/g, "<br>");
  $("#headerZalo").href = D.shop.zaloUrl;
+ $("#emptyZalo").href = D.shop.zaloUrl;
  renderChips(); renderDrawer(); renderGrid(); renderFooter();
 })();
 
